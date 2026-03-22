@@ -1,0 +1,115 @@
+/* ============================================
+   GetFeedio Tools — Theme Variables
+   Default: Light (day) mode
+   Toggle: [data-theme="dark"] on <html>
+   ============================================ */
+
+/* ── LIGHT MODE (default) ───────────────────── */
+:root,
+[data-theme="light"] {
+  /* Backgrounds */
+  --bg:        #f4f6fb;
+  --surface:   #ffffff;
+  --surface-2: #eef1f8;
+  --surface-3: #e4e8f2;
+
+  /* Borders */
+  --border:       #dde2ef;
+  --border-2:     #c8cfdf;
+  --border-focus: #2563eb;
+
+  /* Text */
+  --text:   #111827;
+  --text-2: #4b5675;
+  --text-3: #8f9ab8;
+
+  /* Brand */
+  --brand:       #2563eb;
+  --brand-hover: #1d4ed8;
+  --brand-dim:   #dbeafe;
+  --brand-glow:  rgba(37, 99, 235, 0.12);
+
+  /* Semantic */
+  --success:    #16a34a;
+  --success-bg: rgba(22, 163, 74, 0.1);
+  --warning:    #d97706;
+  --warning-bg: rgba(217, 119, 6, 0.1);
+  --danger:     #dc2626;
+  --danger-bg:  rgba(220, 38, 38, 0.1);
+  --info:       #2563eb;
+  --info-bg:    rgba(37, 99, 235, 0.1);
+
+  /* Shadows (only used in light mode for depth) */
+  --shadow-sm: 0 1px 3px rgba(0,0,0,0.08), 0 1px 2px rgba(0,0,0,0.05);
+  --shadow-md: 0 4px 16px rgba(0,0,0,0.08);
+  --shadow-lg: 0 8px 32px rgba(0,0,0,0.10);
+}
+
+/* ── DARK MODE ──────────────────────────────── */
+[data-theme="dark"] {
+  /* Backgrounds */
+  --bg:        #0f1117;
+  --surface:   #181c27;
+  --surface-2: #1f2333;
+  --surface-3: #272d3d;
+
+  /* Borders */
+  --border:       #2e3347;
+  --border-2:     #3d4561;
+  --border-focus: #4285f4;
+
+  /* Text */
+  --text:   #eaeef6;
+  --text-2: #9aa5c0;
+  --text-3: #5a6480;
+
+  /* Brand */
+  --brand:       #4285f4;
+  --brand-hover: #5a97f5;
+  --brand-dim:   #1a2d5a;
+  --brand-glow:  rgba(66, 133, 244, 0.18);
+
+  /* Semantic */
+  --success:    #34d399;
+  --success-bg: rgba(52, 211, 153, 0.12);
+  --warning:    #fbbf24;
+  --warning-bg: rgba(251, 191, 36, 0.12);
+  --danger:     #f87171;
+  --danger-bg:  rgba(248, 113, 113, 0.12);
+  --info:       #4285f4;
+  --info-bg:    rgba(66, 133, 244, 0.12);
+
+  --shadow-sm: none;
+  --shadow-md: none;
+  --shadow-lg: none;
+}
+
+/* ── Shared tokens ──────────────────────────── */
+:root {
+  /* Spacing */
+  --space-1:  4px;  --space-2:  8px;  --space-3:  12px;
+  --space-4:  16px; --space-5:  20px; --space-6:  24px;
+  --space-8:  32px; --space-10: 40px; --space-12: 48px;
+  --space-16: 64px; --space-20: 80px;
+
+  /* Radii */
+  --radius:    10px;
+  --radius-lg: 14px;
+  --radius-xl: 18px;
+
+  /* Typography */
+  --font-display: 'DM Sans', sans-serif;
+  --font-body:    'Inter', sans-serif;
+  --font-mono:    'JetBrains Mono', monospace;
+
+  --header-h: 64px;
+}
+
+/* ── Responsive helpers ─────────────────────── */
+.hide-mobile { display: block; }
+.show-mobile { display: none; }
+
+@media (max-width: 767px) {
+  .hide-mobile { display: none !important; }
+  .show-mobile { display: block !important; }
+}
