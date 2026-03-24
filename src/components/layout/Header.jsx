@@ -48,7 +48,7 @@ export default function Header() {
         }}>
           {/* Logo */}
           <Link to="/" style={{ flexShrink: 0, display: 'flex', alignItems: 'center' }}>
-            <LogoImage url={logoUrl} name={siteName} height="32px" />
+            <LogoImage url={logoUrl} name={siteName} height="40px" />
           </Link>
 
           {/* Desktop nav — centered */}
@@ -121,7 +121,7 @@ export default function Header() {
                   }}
                 >
                   {user.avatar_url ? (
-                    <img src={user.avatar_url} alt={user.name}
+                    <img src={user.avatar_url} alt={user.name} referrerPolicy="no-referrer"
                       style={{ width: '22px', height: '22px', borderRadius: '50%' }} />
                   ) : (
                     <div style={{

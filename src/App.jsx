@@ -152,6 +152,9 @@ import About from '@/pages/About'
 import Pricing from '@/pages/Pricing'
 import Contact from '@/pages/Contact'
 import VerifyEmail from '@/pages/VerifyEmail'
+import PrivacyPolicy from '@/pages/PrivacyPolicy'
+import TermsOfService from '@/pages/TermsOfService'
+import RefundPolicy from '@/pages/RefundPolicy'
 
 // Admin pages
 import AdminDashboard from '@/pages/admin/Dashboard'
@@ -199,6 +202,9 @@ function AppInner() {
           <Route path="/pricing" element={<Pricing />} />
           <Route path="/contact" element={<Contact />} />
           <Route path="/verify-email" element={<VerifyEmail />} />
+          <Route path="/privacy-policy" element={<PrivacyPolicy />} />
+          <Route path="/terms-of-service" element={<TermsOfService />} />
+          <Route path="/refund-policy" element={<RefundPolicy />} />
 
           {/* Tool routes */}
           <Route path="/tools/word-counter" element={<WordCounter />} />

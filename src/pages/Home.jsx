@@ -203,9 +203,7 @@ export default function Home() {
                       borderRadius: 'var(--radius-lg)',
                       overflow: 'hidden',
                     }}>
-                      <div style={{
-                        display: 'grid',
-                        gridTemplateColumns: 'repeat(4, 1fr)',
+                      <div className="category-tools-grid" style={{
                         borderBottom: catTools.length > 4 ? '1px solid var(--border)' : 'none',
                       }}>
                         {preview.map((tool, i) => (
@@ -215,16 +213,10 @@ export default function Home() {
                             style={{ textDecoration: 'none' }}
                           >
                             <div
+                              className="category-tool-item"
                               style={{
-                                padding: '18px 16px',
                                 borderRight: i < 3 ? '1px solid var(--border)' : 'none',
-                                borderTop: `3px solid ${cat.color}`,
-                                height: '100%',
-                                boxSizing: 'border-box',
-                                transition: 'background 150ms',
-                                display: 'flex',
-                                flexDirection: 'column',
-                                gap: '6px',
+                                '--cat-color': cat.color,
                               }}
                               onMouseEnter={e => e.currentTarget.style.background = `${cat.color}08`}
                               onMouseLeave={e => e.currentTarget.style.background = 'transparent'}

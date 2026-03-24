@@ -12,16 +12,13 @@ export default function Footer() {
       marginTop: 'auto',
     }}>
       {/* Main footer body */}
-      <div style={{
+      <div className="footer-grid" style={{
         maxWidth: '1200px',
         margin: '0 auto',
         padding: '48px 32px 36px',
-        display: 'grid',
-        gridTemplateColumns: '1.6fr 1fr 1fr 1fr',
-        gap: '40px',
       }}>
         {/* Brand col */}
-        <div>
+        <div className="footer-brand">
           <FooterLogo url={logoUrl} name={siteName} />
           <p style={{
             fontSize: '14px', lineHeight: 1.65,
@@ -65,6 +62,16 @@ export default function Footer() {
           </ColLinks>
         </div>
 
+        {/* Legal col */}
+        <div>
+          <ColHeading>Legal</ColHeading>
+          <ColLinks>
+            <FooterLink to="/privacy-policy">Privacy Policy</FooterLink>
+            <FooterLink to="/terms-of-service">Terms of Service</FooterLink>
+            <FooterLink to="/refund-policy">Refund Policy</FooterLink>
+          </ColLinks>
+        </div>
+
         {/* Company col */}
         <div>
           <ColHeading>Company</ColHeading>
@@ -79,24 +86,17 @@ export default function Footer() {
       </div>
 
       {/* Bottom bar */}
-      <div style={{
-        borderTop: '1px solid var(--border)',
-        padding: '16px 32px',
-        maxWidth: '1200px',
-        margin: '0 auto',
-        display: 'flex',
-        alignItems: 'center',
-        justifyContent: 'space-between',
-        flexWrap: 'wrap',
-        gap: '8px',
-      }}>
-        <span style={{ fontSize: '13px', color: 'var(--text-3)' }}>
-          © {new Date().getFullYear()} {siteName || 'GetFeedio Tools'}. All rights reserved.
-        </span>
-        <div style={{ display: 'flex', gap: '20px' }}>
-          <FooterLink to="/about" small>Privacy</FooterLink>
-          <FooterLink to="/about" small>Terms</FooterLink>
-          <FooterLink to="/contact" small>Contact</FooterLink>
+      <div style={{ borderTop: '1px solid var(--border)', padding: '16px 32px', maxWidth: '1200px', margin: '0 auto' }}>
+        <div className="footer-bottom">
+          <span style={{ fontSize: '13px', color: 'var(--text-3)' }}>
+            © {new Date().getFullYear()} {siteName || 'GetFeedio Tools'}. All rights reserved.
+          </span>
+          <div className="footer-bottom-links">
+            <FooterLink to="/privacy-policy" small>Privacy Policy</FooterLink>
+            <FooterLink to="/terms-of-service" small>Terms</FooterLink>
+            <FooterLink to="/refund-policy" small>Refund Policy</FooterLink>
+            <FooterLink to="/contact" small>Contact</FooterLink>
+          </div>
         </div>
       </div>
     </footer>
@@ -129,7 +129,7 @@ function FooterLogo({ url, name }) {
 
   if (!url || failed) {
     return (
-      <span style={{ fontWeight: 700, fontSize: '20px', color: 'var(--text)' }}>
+      <span style={{ fontWeight: 700, fontSize: '24px', color: 'var(--text)' }}>
         <span>Get</span><span style={{ color: 'var(--brand)' }}>Feedio</span>
       </span>
     )
@@ -137,7 +137,7 @@ function FooterLogo({ url, name }) {
   return (
     <img
       key={url} src={url} alt={name || 'GetFeedio'}
-      style={{ height: '32px', width: 'auto', display: 'block' }}
+      style={{ height: '42px', width: 'auto', display: 'block' }}
       onError={() => setFailed(true)}
     />
   )

@@ -135,7 +135,7 @@ export default function AdminWaitlist() {
                       <td style={{ padding: '14px 16px' }}>
                         <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
                           {user.avatar_url ? (
-                            <img src={user.avatar_url} alt={user.name}
+                            <img src={user.avatar_url} alt={user.name} referrerPolicy="no-referrer"
                               style={{ width: '32px', height: '32px', borderRadius: '50%', flexShrink: 0 }} />
                           ) : (
                             <div style={{

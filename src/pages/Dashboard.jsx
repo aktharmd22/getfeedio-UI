@@ -75,7 +75,7 @@ export default function Dashboard() {
               </div>
               <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '10px' }}>
                 {user.avatar_url ? (
-                  <img src={user.avatar_url} alt={user.name}
+                  <img src={user.avatar_url} alt={user.name} referrerPolicy="no-referrer"
                     style={{ width: '36px', height: '36px', borderRadius: '50%' }} />
                 ) : (
                   <div style={{
