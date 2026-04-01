@@ -33,6 +33,7 @@ export default function Pricing() {
   const [loading, setLoading] = useState(true)
   const [waitlistJoining, setWaitlistJoining] = useState(false)
   const [waitlistJoined, setWaitlistJoined] = useState(false)
+  const [showWaitlistPopup, setShowWaitlistPopup] = useState(false)
   const { user, setAuth } = useAuthStore()
   const navigate = useNavigate()
 
@@ -62,6 +63,8 @@ export default function Pricing() {
     try {
       await api.post('/api/waitlist/join')
       setWaitlistJoined(true)
+      setShowWaitlistPopup(true)
+      setTimeout(() => setShowWaitlistPopup(false), 4000)
     } catch {
       // ignore
     } finally {
@@ -73,6 +76,34 @@ export default function Pricing() {
 
   return (
     <>
+      {/* Waitlist success popup */}
+      {showWaitlistPopup && (
+        <div style={{
+          position: 'fixed', bottom: '24px', left: '50%', transform: 'translateX(-50%)',
+          zIndex: 9999, display: 'flex', alignItems: 'center', gap: '10px',
+          background: '#111', border: '1px solid rgba(34,197,94,0.4)',
+          borderRadius: '12px', padding: '14px 24px',
+          boxShadow: '0 8px 32px rgba(0,0,0,0.4)',
+          animation: 'slideUp 0.3s ease',
+        }}>
+          <div style={{
+            width: '28px', height: '28px', borderRadius: '50%',
+            background: 'rgba(34,197,94,0.15)', border: '1px solid rgba(34,197,94,0.4)',
+            display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0,
+          }}>
+            <Check size={14} style={{ color: '#22c55e' }} />
+          </div>
+          <div>
+            <div style={{ fontWeight: 700, fontSize: '14px', color: '#fff' }}>You're on the list!</div>
+            <div style={{ fontSize: '12px', color: 'var(--text-3)', marginTop: '2px' }}>We'll notify you when Pro launches.</div>
+          </div>
+          <button onClick={() => setShowWaitlistPopup(false)} style={{
+            marginLeft: '8px', background: 'none', border: 'none',
+            color: 'var(--text-3)', cursor: 'pointer', fontSize: '16px', lineHeight: 1,
+          }}>✕</button>
+        </div>
+      )}
+
       <Helmet>
         <title>Pricing — GetFeedio Tools | Free & Pro Plans</title>
         <meta name="description" content="GetFeedio is free for everyone. Upgrade to Pro for unlimited uses, priority access, and more. Plans starting at ₹99/month." />
@@ -199,27 +230,14 @@ export default function Pricing() {
             <p style={{ color: 'var(--text-2)', fontSize: '14px', lineHeight: 1.65, maxWidth: '420px', margin: '0 auto 20px' }}>
               Pro is launching soon. Join the waitlist and get early-bird pricing — 40% off for the first 3 months.
             </p>
-            {waitlistJoined ? (
-              <div style={{
-                display: 'inline-flex', alignItems: 'center', gap: '8px',
-                padding: '11px 28px', borderRadius: 'var(--radius)',
-                background: 'rgba(34,197,94,0.12)', border: '1px solid rgba(34,197,94,0.3)',
-                color: '#22c55e', fontWeight: 600, fontSize: '15px',
-              }}>
-                <Check size={16} /> You're on the list!
-              </div>
-            ) : (
-              <Button
-                variant="primary"
-                onClick={handleJoinWaitlist}
-                disabled={waitlistJoining}
-                style={{ padding: '11px 28px', fontSize: '15px' }}
-              >
-                {waitlistJoining
-                  ? 'Joining…'
-                  : user ? 'Join waitlist' : 'Sign in to join waitlist'}
-              </Button>
-            )}
+            <Button
+              variant="primary"
+              onClick={handleJoinWaitlist}
+              disabled={waitlistJoining || waitlistJoined}
+              style={{ padding: '11px 28px', fontSize: '15px', opacity: waitlistJoined ? 0.7 : 1 }}
+            >
+              {waitlistJoining ? 'Joining…' : waitlistJoined ? <><Check size={15} style={{ display: 'inline', marginRight: '6px' }} />Joined!</> : user ? 'Join waitlist' : 'Sign in to join waitlist'}
+            </Button>
           </section>
 
         </div>
