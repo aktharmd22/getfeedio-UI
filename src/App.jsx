@@ -141,6 +141,33 @@ const PomodoroTimer = lazy(() => import('@/pages/tools/PomodoroTimer'))
 const TextSummarizer = lazy(() => import('@/pages/tools/TextSummarizer'))
 const SlugGenerator = lazy(() => import('@/pages/tools/SlugGenerator'))
 const GradientGenerator = lazy(() => import('@/pages/tools/GradientGenerator'))
+const MockDataGenerator = lazy(() => import('@/pages/tools/MockDataGenerator'))
+const FontPairingTool = lazy(() => import('@/pages/tools/FontPairingTool'))
+const InvoiceGenerator = lazy(() => import('@/pages/tools/InvoiceGenerator'))
+
+// ── V2 Tools ─────────────────────────────────────────────────────
+const FireCalculator = lazy(() => import('@/pages/tools/FireCalculator'))
+const FreelanceRateCalculator = lazy(() => import('@/pages/tools/FreelanceRateCalculator'))
+const DecisionMaker = lazy(() => import('@/pages/tools/DecisionMaker'))
+const GitCommitGenerator = lazy(() => import('@/pages/tools/GitCommitGenerator'))
+const ChangelogGenerator = lazy(() => import('@/pages/tools/ChangelogGenerator'))
+const CssGradientGenerator = lazy(() => import('@/pages/tools/CssGradientGenerator'))
+const HabitTracker = lazy(() => import('@/pages/tools/HabitTracker'))
+const BudgetPlanner = lazy(() => import('@/pages/tools/BudgetPlanner'))
+const ReadingTracker = lazy(() => import('@/pages/tools/ReadingTracker'))
+const EmailSignatureGenerator = lazy(() => import('@/pages/tools/EmailSignatureGenerator'))
+const PrivacyPolicyGenerator = lazy(() => import('@/pages/tools/PrivacyPolicyGenerator'))
+const DigitalBusinessCard = lazy(() => import('@/pages/tools/DigitalBusinessCard'))
+const ResumeBuilder = lazy(() => import('@/pages/tools/ResumeBuilder'))
+const CycleTracker = lazy(() => import('@/pages/tools/CycleTracker'))
+const SocialCardGenerator = lazy(() => import('@/pages/tools/SocialCardGenerator'))
+const SchemaDesigner = lazy(() => import('@/pages/tools/SchemaDesigner'))
+const CoverLetterGenerator = lazy(() => import('@/pages/tools/CoverLetterGenerator'))
+const BillSplitter = lazy(() => import('@/pages/tools/BillSplitter'))
+const MarkdownEditor = lazy(() => import('@/pages/tools/MarkdownEditor'))
+const ColorContrastChecker = lazy(() => import('@/pages/tools/ColorContrastChecker'))
+const MeetingCostCalculator = lazy(() => import('@/pages/tools/MeetingCostCalculator'))
+const JsonSchemaValidator = lazy(() => import('@/pages/tools/JsonSchemaValidator'))
 
 // User pages
 import Dashboard from '@/pages/Dashboard'
@@ -335,6 +362,33 @@ function AppInner() {
           <Route path="/tools/text-summarizer" element={<Suspense fallback={<ToolFallback />}><TextSummarizer /></Suspense>} />
           <Route path="/tools/slug-generator" element={<Suspense fallback={<ToolFallback />}><SlugGenerator /></Suspense>} />
           <Route path="/tools/gradient-generator" element={<Suspense fallback={<ToolFallback />}><GradientGenerator /></Suspense>} />
+          <Route path="/tools/mock-data-generator" element={<Suspense fallback={<ToolFallback />}><MockDataGenerator /></Suspense>} />
+          <Route path="/tools/font-pairing" element={<Suspense fallback={<ToolFallback />}><FontPairingTool /></Suspense>} />
+          <Route path="/tools/invoice-generator" element={<Suspense fallback={<ToolFallback />}><InvoiceGenerator /></Suspense>} />
+
+          {/* ── V2 Routes ── */}
+          <Route path="/tools/fire-calculator" element={<Suspense fallback={<ToolFallback />}><FireCalculator /></Suspense>} />
+          <Route path="/tools/freelance-rate-calculator" element={<Suspense fallback={<ToolFallback />}><FreelanceRateCalculator /></Suspense>} />
+          <Route path="/tools/decision-maker" element={<Suspense fallback={<ToolFallback />}><DecisionMaker /></Suspense>} />
+          <Route path="/tools/git-commit-generator" element={<Suspense fallback={<ToolFallback />}><GitCommitGenerator /></Suspense>} />
+          <Route path="/tools/changelog-generator" element={<Suspense fallback={<ToolFallback />}><ChangelogGenerator /></Suspense>} />
+          <Route path="/tools/css-gradient-generator" element={<Suspense fallback={<ToolFallback />}><CssGradientGenerator /></Suspense>} />
+          <Route path="/tools/habit-tracker" element={<Suspense fallback={<ToolFallback />}><HabitTracker /></Suspense>} />
+          <Route path="/tools/budget-planner" element={<Suspense fallback={<ToolFallback />}><BudgetPlanner /></Suspense>} />
+          <Route path="/tools/reading-tracker" element={<Suspense fallback={<ToolFallback />}><ReadingTracker /></Suspense>} />
+          <Route path="/tools/email-signature-generator" element={<Suspense fallback={<ToolFallback />}><EmailSignatureGenerator /></Suspense>} />
+          <Route path="/tools/privacy-policy-generator" element={<Suspense fallback={<ToolFallback />}><PrivacyPolicyGenerator /></Suspense>} />
+          <Route path="/tools/digital-business-card" element={<Suspense fallback={<ToolFallback />}><DigitalBusinessCard /></Suspense>} />
+          <Route path="/tools/resume-builder" element={<Suspense fallback={<ToolFallback />}><ResumeBuilder /></Suspense>} />
+          <Route path="/tools/cycle-tracker" element={<Suspense fallback={<ToolFallback />}><CycleTracker /></Suspense>} />
+          <Route path="/tools/social-card-generator" element={<Suspense fallback={<ToolFallback />}><SocialCardGenerator /></Suspense>} />
+          <Route path="/tools/schema-designer" element={<Suspense fallback={<ToolFallback />}><SchemaDesigner /></Suspense>} />
+          <Route path="/tools/cover-letter-generator" element={<Suspense fallback={<ToolFallback />}><CoverLetterGenerator /></Suspense>} />
+          <Route path="/tools/bill-splitter" element={<Suspense fallback={<ToolFallback />}><BillSplitter /></Suspense>} />
+          <Route path="/tools/markdown-editor" element={<Suspense fallback={<ToolFallback />}><MarkdownEditor /></Suspense>} />
+          <Route path="/tools/color-contrast-checker" element={<Suspense fallback={<ToolFallback />}><ColorContrastChecker /></Suspense>} />
+          <Route path="/tools/meeting-cost-calculator" element={<Suspense fallback={<ToolFallback />}><MeetingCostCalculator /></Suspense>} />
+          <Route path="/tools/json-schema-validator" element={<Suspense fallback={<ToolFallback />}><JsonSchemaValidator /></Suspense>} />
 
           {/* Admin routes */}
           <Route path="/admin" element={
